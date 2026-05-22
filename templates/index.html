@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>AviDose</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="icon" href="data:,">
+
+    <meta http-equiv="refresh" content="30">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="birds-grid">
+
+        {% for bird in birds %}
+        <div class="bird-column">
+
+            <div class="bird-header">
+                {{ bird.name }}
+            </div>
+
+            <div class="bird-content">
+
+                {% for med in bird.meds %}
+                <div class="med-card">
+
+                    <div class="med-line-top">
+
+                        <span class="dot"
+                              style="{{ med.dot_style }}">
+                        </span>
+
+                        <span class="medicine-name">
+                            {{ med.medicine }}
+                        </span>
+
+                        <span class="dose">
+                            ({{ med.dose }})
+                        </span>
+
+                        <span class="time">
+                            ({{ med.time }})
+                        </span>
+
+                    </div>
+
+                    <div class="date-line">
+                        {{ med.date_start }}-{{ med.date_end }}
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="global-section">
+
+        {% for med in global_meds %}
+        <div class="med-card">
+
+            <div class="med-line-top">
+
+                <span class="dot"
+                      style="{{ med.dot_style }}">
+                </span>
+
+                <span class="medicine-name">
+                    {{ med.medicine }}
+                </span>
+
+                <span class="dose">
+                    ({{ med.dose }})
+                </span>
+
+                <span class="time">
+                    ({{ med.time }})
+                </span>
+
+            </div>
+
+            <div class="date-line">
+                {{ med.date_start }}-{{ med.date_end }}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

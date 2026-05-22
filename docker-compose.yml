@@ -1,0 +1,13 @@
+services:
+  avidose:
+    build: .
+
+    container_name: avidose
+
+    ports:
+      - "33349:33349"
+
+    volumes:
+      - ./birds.yaml:/app/birds.yaml:ro
+
+    restart: unless-stopped
